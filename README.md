@@ -1,8 +1,8 @@
-<a href="https://tiagocardosobezerra.github.io/filosofometro/"><img width="100%" alt="Filosofômetro: o teste de filosofia que mostra a conta. Responda afirmações do dia a dia sobre verdade, liberdade, moral e poder e descubra qual pensador tem o formato de pensar mais parecido com o seu: 104 no ranking geral e mais os do seu idioma, 180 no total. Ao lado, a mandala dos 11 temas desenha, um por vez, o formato de Kant, Simone de Beauvoir, Lao Tsé, Nietzsche, Lélia Gonzalez e Epicuro." src="assets/readme/hero.svg" /></a>
+<a href="https://8323rr4.github.io/filosofometro/"><img width="100%" alt="Filosofômetro: o teste de filosofia que mostra a conta. Responda afirmações do dia a dia sobre verdade, liberdade, moral e poder e descubra qual pensador tem o formato de pensar mais parecido com o seu: 104 no ranking geral e mais os do seu idioma, 180 no total. Ao lado, a mandala dos 11 temas desenha, um por vez, o formato de Kant, Simone de Beauvoir, Lao Tsé, Nietzsche, Lélia Gonzalez e Epicuro." src="assets/readme/hero.svg" /></a>
 
 <p align="center">
   <a href="https://filosofometro.com.br/?utm_source=github&utm_medium=readme&utm_campaign=pagina-projeto"><strong>Fazer o teste</strong></a> ·
-  <a href="https://tiagocardosobezerra.github.io/filosofometro/"><strong>Site do projeto</strong></a> ·
+  <a href="https://8323rr4.github.io/filosofometro/"><strong>Site do projeto</strong></a> ·
   <a href="#como-o-motor-calcula"><strong>Como calcula</strong></a> ·
   <a href="#rodar-localmente"><strong>Rodar</strong></a>
 </p>
@@ -26,7 +26,7 @@ liberdade, moral e poder, e ele mostra **o seu arquétipo**, **o pensador com o 
 seu** e **cada número que levou até ele**. O cálculo é aberto, e uma segunda implementação, sem código em comum com o
 motor, confere qualquer resultado.
 
-**No ar:** [filosofometro.com.br](https://filosofometro.com.br/?utm_source=github&utm_medium=readme&utm_campaign=pagina-projeto) · **Site do projeto:** [tiagocardosobezerra.github.io/filosofometro](https://tiagocardosobezerra.github.io/filosofometro/)
+**No ar:** [filosofometro.com.br](https://filosofometro.com.br/?utm_source=github&utm_medium=readme&utm_campaign=pagina-projeto) · **Site do projeto:** [8323rr4.github.io/filosofometro](https://8323rr4.github.io/filosofometro/)
 
 <table>
   <tr>
@@ -162,7 +162,7 @@ Além dos 104 pensadores do ranking geral, cada idioma traz o seu próprio ranki
 ## Rodar localmente
 
 ```bash
-git clone https://github.com/tiagocardosobezerra/filosofometro
+git clone https://github.com/8323rr4/filosofometro
 cd filosofometro
 npx serve@14.2.4 -l 5173 .
 ```
@@ -204,7 +204,7 @@ posições. Gera `tests/reachability-report.md` com a tabela por pensador.
 | `vendor/qrcode.js` | Gerador de QR Code (Kazuhiko Arase, MIT), carregado só na página de apoio |
 | `app.js` | Interface e rotas. Não calcula nada: só mostra o que o motor devolve |
 | `tests/engine-test.js` | Bateria de testes do motor e do catálogo |
-| `docs/` | Site do projeto no GitHub Pages ([tiagocardosobezerra.github.io/filosofometro](https://tiagocardosobezerra.github.io/filosofometro/)) |
+| `docs/` | Site do projeto no GitHub Pages ([8323rr4.github.io/filosofometro](https://8323rr4.github.io/filosofometro/)) |
 | `assets/readme/` | SVGs animados deste README, gerados por `python -I tests/make-readme-svgs.py` a partir de `data.js` |
 
 </details>
@@ -313,9 +313,9 @@ iniciais. O mesmo desenho aparece se uma imagem falhar ao carregar.
 
 ## Autor
 
-Feito por **[Tiago Cardoso Bezerra](https://github.com/tiagocardosobezerra)** e pela Errantes. Também do autor: o
-[Tribunal](https://github.com/tiagocardosobezerra/tribunal) (leve qualquer ideia a julgamento), o
-[Vegapunk](https://github.com/tiagocardosobezerra/vegapunk), o [Senku](https://github.com/tiagocardosobezerra/senku)
-e o [Deidara](https://github.com/tiagocardosobezerra/deidara).
+Feito por **[Tiago Cardoso Bezerra](https://github.com/8323rr4)** e pela Errantes. Também do autor: o
+[Tribunal](https://github.com/8323rr4/tribunal) (leve qualquer ideia a julgamento), o
+[Vegapunk](https://github.com/8323rr4/vegapunk), o [Senku](https://github.com/8323rr4/senku)
+e o [Deidara](https://github.com/8323rr4/deidara).
 
 Código sob licença MIT ([`LICENSE`](LICENSE)). As fontes de `fonts/` são OFL, `vendor/qrcode.js` é MIT (Kazuhiko Arase) e cada retrato segue a licença indicada na Wikimedia Commons.
