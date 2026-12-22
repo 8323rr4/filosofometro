@@ -481,6 +481,8 @@ section("Páginas estáticas (pensadores/)");
   const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
   ok(people.every(p => sitemap.includes(`/pensadores/${p.id}/</loc>`)), "sitemap lists every thinker page");
   ok(fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8").includes("Sitemap: https://filosofometro.com.br/sitemap.xml"), "robots.txt points to the sitemap");
+  ok(["index.html", "en/index.html", "es/index.html"].every(f => { const m = fs.readFileSync(path.join(ROOT, f), "utf8").match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/); return m && JSON.parse(m[1])["@graph"].some(x => x["@type"] === "WebApplication"); }), "every app page describes itself as a WebApplication");
+  ok(fs.readFileSync(path.join(ROOT, "llms.txt"), "utf8").startsWith("# Filosofômetro\n"), "llms.txt sums up the site for AI assistants");
   ok(!/[–—]/.test(page("nietzsche").replace(/<script[\s\S]*?<\/script>/g, "")), "static pages have no long dashes");
 }
 

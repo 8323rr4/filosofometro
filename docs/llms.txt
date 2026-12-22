@@ -1,0 +1,18 @@
+# Filosofômetro: página do projeto
+
+> Página do código aberto do Filosofômetro, um teste filosófico gratuito em português, inglês e espanhol. Explica o motor de cálculo, a auditoria dos resultados e os testes contra viés.
+
+O teste em si fica em https://filosofometro.com.br/ e o resumo dele para IAs em https://filosofometro.com.br/llms.txt. O projeto é feito pelo Bezerra (8323rr4) e pela Errantes.
+
+- 132 afirmações em 11 temas, em três níveis: 44, 88 ou 132.
+- 180 pensadores ao todo: 104 no ranking geral e 76 nos rankings regionais de cada idioma.
+- Duas implementações do cálculo, sem código em comum, para conferir qualquer resultado.
+- O cálculo roda no aparelho da pessoa. Não há cadastro nem banco de respostas.
+
+## Links principais
+
+- [Página do projeto](https://8323rr4.github.io/filosofometro/): apresentação completa
+- [Fazer o teste](https://filosofometro.com.br/): o site do teste
+- [Código no GitHub](https://github.com/8323rr4/filosofometro): repositório, com licença MIT
+- [README](https://github.com/8323rr4/filosofometro/blob/main/README.md): documentação em português
+- [README em inglês](https://github.com/8323rr4/filosofometro/blob/main/README.en.md): documentação em inglês

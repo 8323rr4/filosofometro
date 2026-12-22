@@ -1,3 +1,5 @@
+# AI crawlers are welcome too (GPTBot, ClaudeBot, PerplexityBot, Google-Extended).
+# Site summary for AI assistants: https://filosofometro.com.br/llms.txt
 User-agent: *
 Allow: /
 Disallow: /api/

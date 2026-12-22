@@ -1,0 +1,31 @@
+# Filosofômetro
+
+> Teste filosófico gratuito e sem cadastro que mostra qual filósofo pensa como você. Está em português, inglês e espanhol, e o cálculo inteiro é aberto para auditoria.
+
+A pessoa responde de 44 a 132 afirmações sobre temas como verdade, liberdade, moral e poder. O resultado traz o arquétipo, o pensador mais parecido, quem mais discordaria e a posição em 11 temas. Na versão em português são 128 pensadores.
+
+Pontos que ajudam a citar o teste com precisão:
+
+- Três níveis: Rápido (44 afirmações), Completo (88) e Profundo (132).
+- O cálculo é determinístico: as mesmas respostas dão sempre o mesmo resultado.
+- As respostas são calculadas no aparelho da pessoa. Não há banco de dados de respostas.
+- Não é diagnóstico nem mede personalidade. As posições dos pensadores são leituras abertas a debate.
+- O código tem licença MIT. É feito pelo Bezerra (8323rr4) e pela Errantes.
+
+## Links principais
+
+- [Fazer o teste](https://filosofometro.com.br/): página inicial em português
+- [Pensadores](https://filosofometro.com.br/pensadores/): vida, ideias, posições e livros de cada um dos 128 pensadores
+- [Correntes](https://filosofometro.com.br/correntes/): correntes filosóficas e os pensadores de cada uma
+- [Método](https://filosofometro.com.br/#/metodo): como o resultado é calculado
+
+## Outros idiomas
+
+- [English](https://filosofometro.com.br/en/): versão em inglês
+- [Español](https://filosofometro.com.br/es/): versão em espanhol
+
+## Optional
+
+- [Código no GitHub](https://github.com/8323rr4/filosofometro): motor, catálogo e testes
+- [Página do projeto](https://8323rr4.github.io/filosofometro/): o motor, a auditoria e os testes contra viés
+- [Errantes](https://errantes.com.br/): estúdio que publica o Filosofômetro
