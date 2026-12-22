@@ -432,7 +432,7 @@ function appPage(lang) {
   swap(">Instalar o app<", `>${A.install}<`);
   swap(">O Filosofômetro precisa de JavaScript para funcionar.<", `>${A.noscript}<`);
   swap('<meta name="apple-mobile-web-app-title" content="Filosofômetro">', '<meta name="apple-mobile-web-app-title" content="Filosofômetro">');
-  s = s.replace(HOME_RE, () => homeStatic(lang));
+  s = s.replace(HOME_RE, () => homeStatic(lang)).replace(LD_RE, () => homeLd(lang, A.desc));
   swap("<!--lang-pack-->", `<script src="/i18n/${lang}.js"></script>`);
   swap('<link rel="manifest" href="/manifest.webmanifest">', `<link rel="manifest" href="/${lang}/manifest.webmanifest">`);
   fs.mkdirSync(path.join(ROOT, lang), { recursive: true });
@@ -489,10 +489,26 @@ function homeStatic(lang) {
 </div><!--/home-->`;
 }
 const HOME_RE = /<!--home-->[\s\S]*?<!--\/home-->/;
+
+// Structured data of the app entry page (schema.org), so search engines and AI assistants can tell what the site is.
+const LD_RE = /<!--ld-->[\s\S]*?<!--\/ld-->/;
+function homeLd(lang, desc) {
+  const T = LANGS[lang], url = `${SITE}${T.app}`;
+  const graph = [
+    { "@type": "Organization", "@id": "https://errantes.com.br/#organization", name: "Errantes", url: "https://errantes.com.br/" },
+    { "@type": "WebSite", "@id": `${url}#website`, url, name: "Filosofômetro", inLanguage: T.html, publisher: { "@id": "https://errantes.com.br/#organization" } },
+    { "@type": "WebApplication", "@id": `${url}#app`, name: "Filosofômetro", url, description: desc, applicationCategory: "EducationalApplication", operatingSystem: "Web",
+      browserRequirements: "JavaScript", inLanguage: T.html, isAccessibleForFree: true, license: "https://opensource.org/license/mit",
+      creator: { "@type": "Person", name: "Bezerra", alternateName: "8323rr4", url: "https://github.com/8323rr4" }, publisher: { "@id": "https://errantes.com.br/#organization" } },
+  ];
+  return `<!--ld--><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script><!--/ld-->`;
+}
 {
   const f = path.join(ROOT, "index.html"), s = fs.readFileSync(f, "utf8");
   if (!HOME_RE.test(s)) throw new Error("index.html changed, cannot find the <!--home--> block");
-  fs.writeFileSync(f, s.replace(HOME_RE, () => homeStatic("pt")));
+  if (!LD_RE.test(s)) throw new Error("index.html changed, cannot find the <!--ld--> block");
+  const desc = s.match(/<meta name="description" content="([^"]*)">/)[1];
+  fs.writeFileSync(f, s.replace(HOME_RE, () => homeStatic("pt")).replace(LD_RE, () => homeLd("pt", desc)));
 }
 
 const urls = [`${SITE}/`, `${SITE}/en/`, `${SITE}/es/`];
@@ -502,5 +518,5 @@ for (const lang of Object.keys(LANGS)) {
 }
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`);
-fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(ROOT, "robots.txt"), `# AI crawlers are welcome too (GPTBot, ClaudeBot, PerplexityBot, Google-Extended).\n# Site summary for AI assistants: ${SITE}/llms.txt\nUser-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`${Object.keys(LANGS).map(l => `${l}: ${CATALOG[l].ALL.length} thinker pages, ${CATALOG[l].CORR.length} school pages`).join(", ")}, 2 app pages, sitemap (${urls.length} urls), robots`);
